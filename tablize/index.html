@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablize by Shinobi Apps — Extract Web Tables, Directories &amp; Paginated Lists to Excel &amp; CSV</title>
+  <meta name="description" content="Tablize is a privacy-first Chrome extension by Shinobi Apps that extracts web tables, directories, and paginated lists into styled Excel (.xlsx), CSV, or clipboard. Free up to 50 rows; Pro €9/month or €49 one-time lifetime pass.">
+  <meta name="theme-color" content="#04070f">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="sci-fi-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">
+          <img src="../assets/favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span>
+          Shinobi Apps
+          <span class="brand-sub">Product // Tablize</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="../index.html">Studio</a></li>
+          <li><a href="index.html" class="active">Tablize</a></li>
+          <li><a href="#simulator">Live Preview</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="../refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-telemetry" aria-hidden="true">
+          <span class="status-dot"></span>
+          <span id="hud-coords">TABLIZE // READY</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#pricing">View Plans</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Tablize Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-scramble>
+            <span class="status-dot"></span>
+            CHROME EXTENSION // BY SHINOBI APPS
+          </div>
+          <h1>
+            Turn any web table, directory, or paginated list into <span class="gradient-text">styled Excel in seconds</span>.
+          </h1>
+          <p class="hero-lead">
+            <strong>Tablize</strong> detects structured data across HTML tables, card grids, and multi-page lists — then exports cleanly to formatted <strong>.xlsx</strong>, <strong>.csv</strong>, or your <strong>clipboard</strong>. Everything runs <strong>100% locally</strong> inside Chrome.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#pricing">
+              Get Tablize — Free / Pro
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-secondary" href="#simulator">Try Interactive Simulator</a>
+            <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          </div>
+
+          <div class="hero-metrics" data-reveal>
+            <div class="metric-chip">
+              <span class="metric-value">50 Rows</span>
+              <span class="metric-label">Free Tier — No Card Needed</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">€9 / €49</span>
+              <span class="metric-label">Pro Monthly or Lifetime Pass</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">Local</span>
+              <span class="metric-label">Zero Cloud Data Transfers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Capability Telemetry Card -->
+        <aside class="reactive-card hud-frame studio-console" data-tilt aria-label="Tablize Extraction Pipeline Summary">
+          <div class="console-topbar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>TABLIZE.ENGINE // EXTRACTION PIPELINE</span>
+          </div>
+
+          <div class="console-stream">
+            <div class="console-row">
+              <div>
+                <div class="console-row-title">01. Smart Pattern Detection</div>
+                <div class="console-row-meta">HTML &lt;table&gt;, Flexbox/Grid directories &amp; lists</div>
+              </div>
+              <span class="badge badge-pro">DOM SCAN</span>
+            </div>
+
+            <div class="console-row">
+              <div>
+                <div class="console-row-title">02. Automated Pagination Capture</div>
+                <div class="console-row-meta">Multi-page &amp; load-more stitching into one sheet</div>
+              </div>
+              <span class="badge badge-violet">MULTI-PAGE</span>
+            </div>
+
+            <div class="console-row">
+              <div>
+                <div class="console-row-title">03. Styled .xlsx, .csv &amp; Clipboard</div>
+                <div class="console-row-meta">Auto-fit widths, styled headers, ready to share</div>
+              </div>
+              <span class="badge badge-live">EXPORT</span>
+            </div>
+
+            <div class="console-row">
+              <div>
+                <div class="console-row-title">04. Zero-Server Privacy</div>
+                <div class="console-row-meta">Works behind logins · ExtensionPay/Stripe licensing only</div>
+              </div>
+              <span class="badge badge-live"><span class="status-dot"></span>LOCAL</span>
+            </div>
+          </div>
+
+          <div class="console-scan-bar" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Interactive Simulator -->
+    <section class="section" id="simulator">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow" data-scramble>INTERACTIVE PREVIEW // LIVE EXTRACTION DEMO</div>
+            <h2>Watch Tablize structure live webpage data</h2>
+            <p>
+              Switch between an HTML table, a card-based directory, and a multi-page catalog below. Test the scan animation, inspect styled Excel vs. CSV output, or copy and download the sample dataset locally.
+            </p>
+          </div>
+        </div>
+
+        <div class="reactive-card simulator-shell" id="tablize-simulator" data-reveal>
+          <div class="sim-header">
+            <div class="sim-source-tabs" role="tablist" aria-label="Sample webpage source types">
+              <button class="sim-tab active" type="button" role="tab" aria-selected="true" data-source="table">01. HTML Table</button>
+              <button class="sim-tab" type="button" role="tab" aria-selected="false" data-source="directory">02. Card Directory</button>
+              <button class="sim-tab" type="button" role="tab" aria-selected="false" data-source="paginated">03. Paginated List</button>
+            </div>
+
+            <div class="sim-controls">
+              <button class="sim-tab active" type="button" aria-pressed="true" data-format="xlsx">Styled .xlsx</button>
+              <button class="sim-tab" type="button" aria-pressed="false" data-format="csv">Raw .csv</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="sim-rescan">Re-Scan DOM</button>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <!-- Simulated Webpage DOM Pane -->
+            <div class="sim-pane" id="sim-source-pane">
+              <div class="sim-pane-head">
+                <span>SOURCE WEBPAGE DOM</span>
+                <span id="sim-source-selector" style="color:var(--cyan);">table.pricing-grid &gt; tbody &gt; tr</span>
+              </div>
+              <div class="sim-pane-body">
+                <div class="mock-page-bar">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="sim-source-url">https://cloud.example.io/compute/pricing-matrix</span>
+                </div>
+                <div class="mock-dom-list" id="sim-source-nodes"></div>
+              </div>
+            </div>
+
+            <!-- Extracted Output Pane -->
+            <div class="sim-pane">
+              <div class="sim-pane-head">
+                <span>TABLIZE OUTPUT PREVIEW</span>
+                <span id="sim-output-meta" style="color:var(--emerald);">STYLED .XLSX PREVIEW</span>
+              </div>
+              <div class="sim-pane-body" id="sim-output-body"></div>
+            </div>
+          </div>
+
+          <div class="sim-footer">
+            <div class="sim-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="sim-status-text">Ready — 100% local browser extraction</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <button class="btn btn-secondary btn-sm" type="button" id="sim-copy">Copy to Clipboard</button>
+              <button class="btn btn-primary btn-sm" type="button" id="sim-download">Download Sample .csv</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Core Capabilities -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow" data-scramble>CAPABILITIES // PRECISION TOOLKIT</div>
+            <h2>Everything you need to capture clean data</h2>
+            <p>
+              Stop fighting broken copy-paste formatting or writing brittle throwaway scripts for every website you visit.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3>Tables, Directories &amp; Lists</h3>
+            <p>
+              Automatically recognizes semantic HTML <code>&lt;table&gt;</code> elements as well as modern CSS Grid/Flexbox directories, search results, and repeating card feeds.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </div>
+            <h3>Paginated List Stitching</h3>
+            <p>
+              Capture multi-page directories and paginated lists seamlessly, merging subsequent pages into one continuous, deduplicated dataset.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="16" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Styled Excel (.xlsx) Export</h3>
+            <p>
+              Generates presentation-ready Excel workbooks with clean header styling, auto-fitted column widths, readable zebra striping, and preserved cell structure.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </div>
+            <h3>Instant CSV &amp; Clipboard</h3>
+            <p>
+              Export standards-compliant UTF-8 CSV files for scripts and BI pipelines, or copy directly to your clipboard to paste straight into Google Sheets, Excel, or Notion.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>100% Local Processing</h3>
+            <p>
+              Zero remote scraping servers. All extraction and workbook generation execute strictly inside your browser — safe for authenticated CRMs and internal portals.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Column Cleanup &amp; Preview</h3>
+            <p>
+              Inspect rows before exporting, keep only the columns you need, and verify clean cell boundaries before saving a single file to disk.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Transparent Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow" data-scramble>LICENSING // TRANSPARENT EUR PRICING</div>
+            <h2>Start free. Upgrade only when you need unlimited rows.</h2>
+            <p>
+              Tablize is free to use up to 50 rows per extraction with no account required. Upgrade inside the extension anytime via <strong>ExtensionPay &amp; Stripe</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Plan -->
+          <article class="reactive-card pricing-card" data-tilt data-reveal>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0;">Free</h3>
+              <span class="badge">STARTER</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-currency">€</span>
+              <span class="price-num">0</span>
+              <span class="price-period">/ forever</span>
+            </div>
+            <p style="font-size:0.9rem;">Ideal for everyday tables, quick lookups, and evaluating Tablize on your favorite sites.</p>
+            <ul class="pricing-list">
+              <li><span class="check" aria-hidden="true">✓</span>Extract up to <strong>50 rows</strong> per export</li>
+              <li><span class="check" aria-hidden="true">✓</span>Styled Excel (.xlsx), CSV &amp; clipboard export</li>
+              <li><span class="check" aria-hidden="true">✓</span>Web table &amp; directory pattern detection</li>
+              <li><span class="check" aria-hidden="true">✓</span>100% local processing — no account needed</li>
+            </ul>
+            <a class="btn btn-secondary" href="#install-guide">Install Free in Chrome</a>
+          </article>
+
+          <!-- Pro Monthly -->
+          <article class="reactive-card pricing-card" data-tilt data-reveal>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0;">Pro Monthly</h3>
+              <span class="badge badge-pro">FLEXIBLE</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-currency">€</span>
+              <span class="price-num">9</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p style="font-size:0.9rem;">Full unlimited extraction power with month-to-month flexibility. Cancel anytime in seconds.</p>
+            <ul class="pricing-list">
+              <li><span class="check" aria-hidden="true">✓</span><strong>Unlimited rows</strong> per extraction</li>
+              <li><span class="check" aria-hidden="true">✓</span>Multi-page &amp; paginated list capture</li>
+              <li><span class="check" aria-hidden="true">✓</span>Full styled Excel (.xlsx), CSV &amp; clipboard</li>
+              <li><span class="check" aria-hidden="true">✓</span>Cancel anytime via ExtensionPay / Stripe</li>
+              <li><span class="check" aria-hidden="true">✓</span>14-day refund policy on initial purchase</li>
+            </ul>
+            <a class="btn btn-secondary" href="#install-guide">Upgrade in Extension — €9/mo</a>
+          </article>
+
+          <!-- Pro Lifetime Pass -->
+          <article class="reactive-card pricing-card recommended" data-tilt data-reveal>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0;">Pro Lifetime Pass</h3>
+              <span class="badge badge-live">BEST VALUE</span>
+            </div>
+            <div class="price-amount">
+              <span class="price-currency">€</span>
+              <span class="price-num">49</span>
+              <span class="price-period">one-time</span>
+            </div>
+            <p style="font-size:0.9rem;">Pay once, own Tablize Pro forever. Zero recurring subscriptions — pays for itself in 6 months.</p>
+            <ul class="pricing-list">
+              <li><span class="check" aria-hidden="true">✓</span><strong>Unlimited rows</strong> forever — no subscription</li>
+              <li><span class="check" aria-hidden="true">✓</span>All paginated list, directory &amp; table tools</li>
+              <li><span class="check" aria-hidden="true">✓</span>Styled Excel (.xlsx), CSV &amp; clipboard exports</li>
+              <li><span class="check" aria-hidden="true">✓</span>Includes all future Tablize Pro updates</li>
+              <li><span class="check" aria-hidden="true">✓</span>14-day money-back guarantee via Stripe</li>
+            </ul>
+            <a class="btn btn-primary" href="#install-guide">Get Lifetime Pass — €49</a>
+          </article>
+        </div>
+
+        <div class="payment-trust-bar" id="install-guide" data-reveal>
+          <div>
+            <strong style="color:var(--text-primary);">Secure Checkout &amp; Activation:</strong>
+            Install Tablize from the Chrome Web Store, then click <strong>Upgrade to Pro</strong> inside the extension popup to complete checkout via <strong>ExtensionPay &amp; Stripe</strong>. Billing statement appears under <strong>Shinobi Apps</strong>.
+          </div>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; font-family:var(--font-mono); font-size:0.82rem;">
+            <a href="../refund-policy.html">Refund &amp; Cancellation Policy →</a>
+            <a href="privacy.html">Privacy Policy →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow" data-scramble>KNOWLEDGE BASE // FAQ</div>
+            <h2>Frequently asked questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>Does Tablize ever send my scraped webpage data to a server?</summary>
+            <div class="faq-body">
+              No. Tablize processes webpage DOM elements and builds Excel (.xlsx), CSV, and clipboard outputs <strong>100% locally inside your Chrome browser</strong>. The only external network request Tablize makes is to ExtensionPay / Stripe when you choose to purchase or verify a Pro license. Read the full details in our <a href="privacy.html">Tablize Privacy Policy</a>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is included in the Free tier vs. Tablize Pro?</summary>
+            <div class="faq-body">
+              The Free tier lets you extract and export up to <strong>50 rows</strong> per capture to styled Excel (.xlsx), CSV, or clipboard so you can thoroughly verify Tablize on your real workflows. Upgrading to <strong>Tablize Pro</strong> (€9/month or €49 one-time lifetime pass) removes the 50-row cap for unlimited rows and full multi-page list extraction.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I restore my Pro license on a new computer or Chrome profile?</summary>
+            <div class="faq-body">
+              Open the Tablize extension popup, click the license / login link powered by ExtensionPay, and enter the email address you used at Stripe checkout. ExtensionPay sends a secure magic login link to reactivate your Pro monthly subscription or €49 lifetime pass immediately.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do cancellations and refunds work?</summary>
+            <div class="faq-body">
+              Monthly Pro subscriptions (€9/month) can be cancelled anytime via your ExtensionPay/Stripe billing link or by emailing <a href="mailto:shinobi2600@gmail.com">shinobi2600@gmail.com</a>, and you retain access through the end of your current billing cycle. Both Pro Monthly initial purchases and €49 Lifetime Passes are backed by a 14-day refund policy. See our <a href="../refund-policy.html">Refund &amp; Cancellation Policy</a> for full details.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="reactive-card hud-frame support-banner" data-reveal>
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.8rem;">TABLIZE SUPPORT // SHINOBI APPS</div>
+            <h2>Need help with a site layout or your Pro license?</h2>
+            <p>
+              Email <a href="mailto:shinobi2600@gmail.com">shinobi2600@gmail.com</a> directly for fast assistance with Tablize, billing questions, or feature requests.
+            </p>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-primary" href="mailto:shinobi2600@gmail.com?subject=Tablize%20Support">Email Support</a>
+            <button class="btn btn-secondary" type="button" data-copy="shinobi2600@gmail.com">Copy Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" style="margin-bottom:0.85rem;">
+            <span class="brand-mark">
+              <img src="../assets/favicon.svg" alt="" width="24" height="24">
+            </span>
+            <span>
+              Shinobi Apps
+              <span class="brand-sub">Software Studio</span>
+            </span>
+          </a>
+          <p style="font-size:0.9rem; max-width:34ch;">
+            Tablize is developed and published by Shinobi Apps. 100% local extraction with licensing powered by ExtensionPay &amp; Stripe.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Tablize</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Product Overview</a></li>
+            <li><a href="#simulator">Interactive Simulator</a></li>
+            <li><a href="#pricing">Pricing (€0 / €9 / €49)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Compliance &amp; Policies</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Tablize Privacy Policy</a></li>
+            <li><a href="../refund-policy.html">Refund &amp; Cancellation Policy</a></li>
+            <li><a href="../index.html">Shinobi Apps Studio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Support</div>
+          <ul class="footer-links">
+            <li><a href="mailto:shinobi2600@gmail.com">shinobi2600@gmail.com</a></li>
+            <li><span style="color:var(--text-muted); font-size:0.86rem;">Merchant: Shinobi Apps</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Shinobi Apps. All rights reserved.</span>
+        <div class="footer-telemetry">
+          <span>PRODUCT: TABLIZE</span>
+          <span>·</span>
+          <span>100% LOCAL EXECUTION</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/reactive.js" defer></script>
+  <script src="../assets/js/tablize-demo.js" defer></script>
+</body>
+</html>

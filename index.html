@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shinobi Apps — Precision Browser Utilities &amp; Local-First Software Studio</title>
+  <meta name="description" content="Shinobi Apps is an independent software studio crafting fast, privacy-first Chrome extensions and web productivity tools, including Tablize.">
+  <meta name="theme-color" content="#04070f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="sci-fi-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <img src="assets/favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span>
+          Shinobi Apps
+          <span class="brand-sub">Software Studio</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="index.html" class="active">Studio</a></li>
+          <li><a href="#catalog">Products</a></li>
+          <li><a href="tablize/index.html">Tablize</a></li>
+          <li><a href="tablize/privacy.html">Privacy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-telemetry" aria-hidden="true">
+          <span class="status-dot"></span>
+          <span id="hud-coords">SYS // ONLINE</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="tablize/index.html">Launch Tablize</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-scramble>
+            <span class="status-dot"></span>
+            SHINOBI APPS // INDEPENDENT SOFTWARE STUDIO
+          </div>
+          <h1>
+            Precision browser tools engineered for <span class="gradient-text">speed &amp; local privacy</span>.
+          </h1>
+          <p class="hero-lead">
+            <strong>Shinobi Apps</strong> builds lightweight, high-craft Chrome extensions and data utilities that run directly inside your browser — no bloated cloud dashboards, no invasive analytics, and transparent pricing.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="tablize/index.html">
+              Explore Tablize
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-secondary" href="#catalog">Browse Product Catalog</a>
+            <a class="btn btn-ghost" href="refund-policy.html">Refund Policy</a>
+          </div>
+
+          <div class="hero-metrics" data-reveal>
+            <div class="metric-chip">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Local Browser Execution</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">0 KB</span>
+              <span class="metric-label">User Data Sent to Cloud</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">Stripe</span>
+              <span class="metric-label">Verified Licensing &amp; Billing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reactive Studio Telemetry Console -->
+        <aside class="reactive-card hud-frame studio-console" data-tilt aria-label="Shinobi Apps Studio Status Overview">
+          <div class="console-topbar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>SHINOBI.CORE // CATALOG TELEMETRY</span>
+          </div>
+
+          <div class="console-stream">
+            <a href="tablize/index.html" class="console-row">
+              <div>
+                <div class="console-row-title">Tablize — Web Data Extractor</div>
+                <div class="console-row-meta">Chrome Extension · .xlsx / .csv / Clipboard</div>
+              </div>
+              <span class="badge badge-live"><span class="status-dot"></span>LIVE</span>
+            </a>
+
+            <div class="console-row">
+              <div>
+                <div class="console-row-title">Processing Architecture</div>
+                <div class="console-row-meta">Client-side DOM engine · Zero external servers</div>
+              </div>
+              <span class="badge badge-pro">LOCAL</span>
+            </div>
+
+            <div class="console-row">
+              <div>
+                <div class="console-row-title">Licensing &amp; Checkout</div>
+                <div class="console-row-meta">ExtensionPay &amp; Stripe · EUR transparent plans</div>
+              </div>
+              <span class="badge badge-violet">VERIFIED</span>
+            </div>
+
+            <a href="refund-policy.html" class="console-row">
+              <div>
+                <div class="console-row-title">Customer Protection</div>
+                <div class="console-row-meta">14-day refund window · Cancel monthly anytime</div>
+              </div>
+              <span class="badge">POLICY →</span>
+            </a>
+          </div>
+
+          <div class="console-scan-bar" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Scalable Product Catalog -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow" data-scramble>MODULE REGISTRY // SCALABLE CATALOG</div>
+            <h2>Products by Shinobi Apps</h2>
+            <p>
+              Our flagship releases and upcoming studio modules. Every Shinobi Apps product is designed to solve one workflow cleanly and respectfully.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-controls" data-reveal>
+          <div class="filter-pills" role="group" aria-label="Filter products by category">
+            <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All Systems</button>
+            <button class="filter-pill" type="button" data-filter="extensions" aria-pressed="false">Chrome Extensions</button>
+            <button class="filter-pill" type="button" data-filter="rnd" aria-pressed="false">R&amp;D Pipeline</button>
+          </div>
+          <div class="catalog-count" id="catalog-count">SHOWING 02 / 02 MODULES</div>
+        </div>
+
+        <!-- Populated dynamically by assets/js/catalog.js with static SSR fallback -->
+        <div class="catalog-grid" id="catalog-grid">
+          <article class="reactive-card product-card featured" data-tilt>
+            <div class="product-card-top">
+              <div>
+                <div class="mono" style="font-size:0.72rem; color:var(--cyan); letter-spacing:0.1em;">SYS-01 · Chrome Extension</div>
+                <h3 class="product-title">Tablize</h3>
+              </div>
+              <span class="badge badge-live"><span class="status-dot"></span>Live Release</span>
+            </div>
+            <p class="product-tagline">Extract web tables, directories &amp; paginated lists into styled Excel (.xlsx), CSV, or clipboard.</p>
+            <div class="product-pricing-strip">
+              <span>Free: <strong>Up to 50 rows</strong></span>
+              <span>Pro Monthly: <strong>€9 / month</strong></span>
+              <span>Pro Lifetime: <strong>€49 one-time</strong></span>
+            </div>
+            <div class="product-footer">
+              <a class="btn btn-primary" href="tablize/index.html">Explore Tablize →</a>
+              <div class="product-links-inline">
+                <a href="tablize/privacy.html">Privacy Policy</a>
+                <a href="tablize/index.html#pricing">Pricing &amp; Plans</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Studio Engineering Principles -->
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow" data-scramble>ARCHITECTURE // CORE PRINCIPLES</div>
+            <h2>Built like precision instrumentation</h2>
+            <p>
+              We design tools that respect your machine, your time, and your data ownership — whether you're extracting 20 rows or 20,000.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3>100% Local-First Processing</h3>
+            <p>
+              Your webpage data is parsed and formatted right inside your browser. Nothing is proxied through remote scraping servers, so private dashboards stay private.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Honest, Flexible Licensing</h3>
+            <p>
+              Try every product free before upgrading. When you go Pro, choose a cancel-anytime monthly plan or a single one-time lifetime pass processed securely via Stripe.
+            </p>
+          </article>
+
+          <article class="reactive-card feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+              </svg>
+            </div>
+            <h3>Zero Bloat &amp; Direct Support</h3>
+            <p>
+              Compact footprints, crisp keyboard-friendly interfaces, and direct email support from the developer behind Shinobi Apps whenever you need assistance.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Business Info Banner -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="reactive-card hud-frame support-banner" data-reveal>
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.8rem;">DIRECT SUPPORT // SHINOBI APPS</div>
+            <h2>Questions about licensing, billing, or a product?</h2>
+            <p>
+              Reach Shinobi Apps directly at <a href="mailto:shinobi2600@gmail.com">shinobi2600@gmail.com</a>. We typically respond within 1–2 business days for technical support, license recovery, cancellations, or refund requests.
+            </p>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-primary" href="mailto:shinobi2600@gmail.com">Email Support</a>
+            <button class="btn btn-secondary" type="button" data-copy="shinobi2600@gmail.com">Copy Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" style="margin-bottom:0.85rem;">
+            <span class="brand-mark">
+              <img src="assets/favicon.svg" alt="" width="24" height="24">
+            </span>
+            <span>
+              Shinobi Apps
+              <span class="brand-sub">Software Studio</span>
+            </span>
+          </a>
+          <p style="font-size:0.9rem; max-width:34ch;">
+            Independent software studio building privacy-first browser extensions and productivity utilities. Payments and licensing powered securely by ExtensionPay &amp; Stripe.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Products</div>
+          <ul class="footer-links">
+            <li><a href="tablize/index.html">Tablize for Chrome</a></li>
+            <li><a href="tablize/index.html#simulator">Interactive Demo</a></li>
+            <li><a href="tablize/index.html#pricing">Tablize Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Legal &amp; Compliance</div>
+          <ul class="footer-links">
+            <li><a href="tablize/privacy.html">Tablize Privacy Policy</a></li>
+            <li><a href="refund-policy.html">Refund &amp; Cancellation Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:shinobi2600@gmail.com">shinobi2600@gmail.com</a></li>
+            <li><span style="color:var(--text-muted); font-size:0.86rem;">Business Name: Shinobi Apps</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Shinobi Apps. All rights reserved.</span>
+        <div class="footer-telemetry">
+          <span>STATUS: OPERATIONAL</span>
+          <span>·</span>
+          <span>LOCAL-FIRST ARCHITECTURE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/reactive.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+</body>
+</html>
