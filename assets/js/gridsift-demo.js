@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TABLIZE — Interactive In-Browser Extraction Simulator
+   GRIDSIFT — Interactive In-Browser Extraction Simulator
    Demonstrates table, directory, and paginated list capture into styled
    Excel preview, CSV output, or clipboard — 100% locally in the browser.
    ========================================================================== */
@@ -75,7 +75,7 @@
   }
 
   function initSimulator() {
-    const shell = document.getElementById('tablize-simulator');
+    const shell = document.getElementById('gridsift-simulator');
     if (!shell) return;
 
     const sourceTabs = Array.from(shell.querySelectorAll('[data-source]'));
@@ -240,13 +240,13 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `tablize-sample-${currentSource}.csv`;
+        link.download = `gridsift-sample-${currentSource}.csv`;
         document.body.appendChild(link);
         link.click();
         link.remove();
         URL.revokeObjectURL(url);
         if (window.ShinobiUI) {
-          window.ShinobiUI.showToast(`Downloaded tablize-sample-${currentSource}.csv locally`);
+          window.ShinobiUI.showToast(`Downloaded gridsift-sample-${currentSource}.csv locally`);
         }
       });
     }

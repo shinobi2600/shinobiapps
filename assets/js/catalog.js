@@ -9,7 +9,7 @@
   'use strict';
 
   const ICONS = {
-    tablize: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    gridsift: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
       <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
       <line x1="9.5" y1="9.5" x2="9.5" y2="20"></line>
@@ -25,9 +25,9 @@
 
   window.SHINOBI_CATALOG = [
     {
-      id: 'tablize',
+      id: 'gridsift',
       code: 'SYS-01',
-      name: 'Tablize',
+      name: 'GridSift',
       tagline: 'Extract web tables, directories & paginated lists into styled Excel (.xlsx), CSV, or clipboard.',
       description:
         'A precision Chrome extension engineered for analysts, researchers, and operators. Detect repeating structures on any webpage, capture multi-page lists automatically, and export formatted Excel workbooks locally — zero cloud uploads.',
@@ -36,7 +36,7 @@
       status: 'live',
       statusLabel: 'Live Release',
       featured: true,
-      icon: ICONS.tablize,
+      icon: ICONS.gridsift,
       specs: [
         'Styled .xlsx Export',
         'CSV & Clipboard',
@@ -48,10 +48,10 @@
         { label: 'Pro Monthly', value: '€9 / month' },
         { label: 'Pro Lifetime', value: '€49 one-time' }
       ],
-      primaryCta: { label: 'Explore Tablize', href: 'tablize/index.html' },
+      primaryCta: { label: 'Explore GridSift', href: 'gridsift/index.html' },
       secondaryLinks: [
-        { label: 'Privacy Policy', href: 'tablize/privacy.html' },
-        { label: 'Pricing & Plans', href: 'tablize/index.html#pricing' }
+        { label: 'Privacy Policy', href: 'gridsift/privacy.html' },
+        { label: 'Pricing & Plans', href: 'gridsift/index.html#pricing' }
       ]
     },
     {
